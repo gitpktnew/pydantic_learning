@@ -16,7 +16,7 @@ jobs:
             python -m pip install --upgrade pip
             pip install -r requirements.txt
       - name: Run the test cases
-        run: pytest tests/learn_basic/test_basic1.py --tracing=on
+        run: pytest tests/learn_basic/test_basic1.py
       - name: Saving the artifact
         uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
