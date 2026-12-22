@@ -1,7 +1,7 @@
 from pydantic import BaseModel, PositiveInt, Field, ValidationError, ConfigDict
 import json
 
-class User(BaseModel):
+class UserOne(BaseModel):
     id: PositiveInt    # required
     name: str = 'John Doe'    # not strictly required. Has default value
     
@@ -11,14 +11,14 @@ class User(BaseModel):
 def test_verify_user_data():
     data = {'id': 1, "name": "hsdgfhgd sd"}
     # user = User(**data)
-    user = User.model_validate(data)
+    user = UserOne.model_validate(data)
     print(user.model_dump())
     assert user.id == 1,  "id validation failed"
     assert user.name == "hsdgfhgd sd", "name validation failed"
 
 def test_verify_json_string():
     data = '{"id": 11, "name": "uyi rkwe  werkhwe"}'
-    user = User.model_validate_json(data)
+    user = UserOne.model_validate_json(data)
     print(user.model_dump())
     assert user.id == 11,  "id validation failed"
     assert user.name == "uyi rkwe  werkhwe", "name validation failed"    
