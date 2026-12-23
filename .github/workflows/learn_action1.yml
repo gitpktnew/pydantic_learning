@@ -1,7 +1,7 @@
 name: basic workflow 1
 run-name: Triggered by ${{ github.actor }}
 
-on: [workflow_dispatch, push]
+on: [workflow_dispatch]
 
 jobs:
   job1:
