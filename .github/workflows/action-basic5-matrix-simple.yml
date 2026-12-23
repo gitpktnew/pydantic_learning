@@ -11,7 +11,7 @@ jobs:
         spec:
           - testcase1
           - testcase2
-          - test case2
+          - testcase3
     steps:
       - name: pick testcase and run
         run: |
