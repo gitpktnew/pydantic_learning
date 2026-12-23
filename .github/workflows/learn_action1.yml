@@ -1,1 +1,32 @@
+name: basic workflow 1
+run-name: Triggered by ${{ github.actor }}
 
+on: [workflow_dispatch, push]
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+      - name: System Setup with python
+        uses: actions/setup-python@v7
+        with:
+            python-version: '3.14'
+      - name: Python package installation
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pydantic pydantic-settings
+      - name: Running test cases
+        run: |
+          python
+          print(f"\nRunning cli scripts by")
+
+      - name: Uploading the artifact
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: demo test report
+          path: test-report/
+          retention-days: 1
+        
