@@ -1,1 +1,32 @@
+name: action-basic-1
+run-name: By ${{ github.actor }}
 
+on: [workflow_dispatch]
+
+jobs:
+  job1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running a shell command
+        run: ls -lrt
+  job2:
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running multiple shell commands
+        run: |
+          echo 'This is the fist sh command' >> test.txt
+          cat test.txt
+  job3:
+    needs: [job1, job2]
+    runs-on: ubuntu-latest
+    steps:
+      - name: running dependent job shell commands
+        run: |
+          touch abc.txt
+          cat <<EOF > abc.txt
+          lets see if
+          a here-doc
+          works!!
+          EOF
+          cat abc.txt
