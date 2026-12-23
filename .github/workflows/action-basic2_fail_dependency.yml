@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Running a shell command. Make it to fail
-        run: ls -lrt
+        run: cat xyz.txt
   job2:
     needs: job1
     runs-on: ubuntu-latest
