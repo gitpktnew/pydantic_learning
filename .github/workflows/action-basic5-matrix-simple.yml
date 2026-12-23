@@ -1,0 +1,30 @@
+name: simple matrix example
+run-name: Executed by ${{ github.actor }}
+
+on: workflow_dispatch
+
+jobs:
+  use-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        spec:
+          - testcase1
+          - testcase2
+          - test case2
+    steps:
+      - name: pick testcase and run
+        run: |
+          cat <<EOF > ${{ matrix.spec }}.txt
+          This is a simple
+          matrix implementation
+          to see how it works
+          EOF
+
+      - name: uploading the artifact
+        uses: actions/upload-artificat@v7
+        if: always()
+        with:
+          name: ${{ matrix.spec }}-report
+          path: test-reports/
+          retention-days: 1
