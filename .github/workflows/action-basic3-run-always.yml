@@ -1,4 +1,4 @@
-name: action-basic-2
+name: action-basic-3
 run-name: By ${{ github.actor }}
 
 on: [workflow_dispatch]
