@@ -19,8 +19,7 @@ jobs:
           pip install pytest pydantic pydantic-settings
       - name: Running test cases
         run: |
-          python
-          print(f"\nRunning cli scripts by")
+          python --version
 
       - name: Uploading the artifact
         uses: actions/upload-artifact@v7
