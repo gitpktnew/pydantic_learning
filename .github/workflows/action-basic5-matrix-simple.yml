@@ -22,7 +22,7 @@ jobs:
           EOF
 
       - name: uploading the artifact
-        uses: actions/upload-artificat@v7
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ${{ matrix.spec }}-report
